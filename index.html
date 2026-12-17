@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Timewars</title>
+    <script type="module" crossorigin src="./assets/index-DyZmOFck.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-awGqqK_P.css">
+  </head>
+  <body>
+    <div id="app">
+      <main id="stage">
+        <header><button id="brand" aria-controls="side" aria-expanded="false" title="Debug panel and controls">TIMEWARS</button><div id="hud"></div></header>
+        <div id="map-wrap">
+          <canvas aria-label="Wheel to zoom · Middle-drag to pan · Double-click to fit the 10 km sector" id="map"></canvas>
+          <div id="message"></div>
+          <div id="results" hidden></div>
+          <div id="menu" hidden></div>
+        </div>
+        <nav id="commands" aria-label="Match controls">
+          <button id="play">Play</button>
+          <button id="now">Now</button>
+          <button id="all">All</button>
+          <button id="clear" disabled>Clear</button>
+          <select id="shape" aria-label="Travel formation" title="Travel formation">
+            <option value="keep">Keep spacing</option><option value="compact">Compact</option><option value="line">Line</option>
+          </select>
+          <button id="queue" aria-pressed="false">Queue</button>
+          <button id="more" aria-controls="extras" aria-expanded="false">More</button>
+          <div id="extras" hidden>
+            <div id="roster" role="group" aria-label="Toggle individual units"></div>
+            <button id="wait">Wait</button><button id="fit">Fit map</button>
+            <button id="seat">Switch seat</button><button id="advance">Advance</button>
+            <button id="delete">Delete flag</button><button id="rows">Timeline rows</button>
+            <button id="ack">Acknowledge changes</button>
+          </div>
+          <button id="discard">Discard</button>
+          <button id="commit" class="primary">Commit</button>
+        </nav>
+        <footer><div id="mode"></div><div id="survey"></div></footer>
+        <canvas id="timeline"></canvas>
+      </main>
+      <aside id="side" hidden>
+        <div id="network" hidden><b></b> <a href="./">Leave match</a></div>
+        <div id="dynamic"></div>
+        <details>
+          <summary>Rules</summary>
+          <div id="rules"></div>
+          <div class="buttons"><button data-action="reset">Reset game</button></div>
+        </details>
+        <details open>
+          <summary>Controls</summary>
+          <table class="help">
+            <tr><td>Wheel, + / −</td><td>zoom at the pointer. Middle-drag to pan when zoomed in. Double-click or press 0 to fit. In Advanced, zoom out for distant survivors. Amber rings mark historical positions.</td></tr>
+            <tr><td>Tab</td><td>switch hotseat player. Your units stay White in the lower left</td></tr>
+            <tr><td>P</td><td>run / pause the local clock (Space too, while live)</td></tr>
+            <tr><td>Space</td><td>play / pause the playhead (watching only; it never moves your present)</td></tr>
+            <tr><td>Timeline drag</td><td>scrub the viewed time</td></tr>
+            <tr><td>← → (Shift)</td><td>step 1 s (10 s)</td></tr>
+            <tr><td>Home / End</td><td>view start / back to live (your present without a wall clock)</td></tr>
+            <tr><td>N</td><td>advance your present to the viewed time (manual mode)</td></tr>
+            <tr><td>Drag / All</td><td>Box-select or select all living units. Shift adds to a box.</td></tr>
+            <tr><td>Touch</td><td>Tap units to toggle, then tap ground to move. Pinch to zoom. Drag to pan when zoomed in.</td></tr>
+            <tr><td>Formation</td><td>Keep spacing preserves positions relative to the group. Compact and Line regroup on arrival. Queue appends waypoints until switched off.</td></tr>
+            <tr><td>Click, 1–5</td><td>select unit (Shift adds)</td></tr>
+            <tr><td>Right-click</td><td>move order at the viewed time (at or after now: applies at once; before now: drafted, costs time)</td></tr>
+            <tr><td>Ctrl + right-click</td><td>queue a waypoint after the current plan</td></tr>
+            <tr><td>W</td><td>queue a wait after the current plan</td></tr>
+            <tr><td>Drag a waypoint</td><td>change a selected unit's plan. Planned (after now) or still being carried out (ringed): applies from now, free. Done (faded): a retro edit, drafted, costs time. Alt + drag: retro-edit a ringed one at its own past tick</td></tr>
+            <tr><td>Delete</td><td>remove the last clicked waypoint (same rules as dragging)</td></tr>
+            <tr><td>Enter / Esc</td><td>commit / discard draft (per-round mode: Enter also ends your turn; with no draft it passes)</td></tr>
+            <tr><td>A</td><td>acknowledge history changes</td></tr>
+            <tr><td>H</td><td>toggle ghosts of the previous history</td></tr>
+            <tr><td>G</td><td>god view (truth, no fog)</td></tr>
+            <tr><td>+ / −</td><td>playback speed</td></tr>
+          </table>
+          <p class="muted">
+            Map triangles mark local peaks on a 0–100 elevation scale. Hover to read the sight bonus. White uses solid symbols and Black uses copper outlines. Selected units show a dotted sight ring and bars for shields, health and energy from top to bottom.
+            Every order resolves the whole timeline for both players. Timeline bar with a wall clock: frozen past
+            (nobody can edit it), editable past (edits cost time), and the future ahead of now (planning is free).
+            Unit rows: orange = spotted by the enemy, thin purple = spotting an enemy, hatched = observed history;
+            diamond = move, circle = queued waypoint, square = queued wait (yellow outline = draft). Purple row = you saw an enemy. Red triangles = history changed.
+            A yellow dashed frame means you are looking at your uncommitted draft; it turns red (and offending waypoints
+            turn red) when the draft can't be committed as it stands, re-checked as the clock runs and the enemy commits.
+            Edits row: yellow = your retro edits, red = the enemy's (rule Enemy edit radar: a point is exact, a band is
+            blurred); the faint line after each is the stretch it rewrote. New ones bleep.
+          </p>
+        </details>
+      </aside>
+    </div>
+  </body>
+</html>
